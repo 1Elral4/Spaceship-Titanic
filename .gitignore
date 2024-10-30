@@ -1,1 +1,61 @@
+spaceTitanic/
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+
+# Virtual environment
 .venv/
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+*.egg-info/
+dist/
+build/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints
+
+# IDE/editor specific files
+# Visual Studio Code
+.vscode/
+*.code-workspace
+
+# PyCharm
+.idea/
+
+# MacOS
+.DS_Store
+
+# Logs
+*.log
+
+# Environment variables
+.env
+.env.local
+.env.production
+.env.development
+
+# Coverage reports
+htmlcov/
+.coverage
+.coverage.*
+*.cover
+
+# Miscellaneous
+*.pdb
+*.sqlite3
+*.db
+*.tgz
+*.zip
+*.tar
+*.tar.gz
+*.egg
+*.whl
+
+# MyPy
+.mypy_cache/
+.dmypy.json
+dmypy.json
