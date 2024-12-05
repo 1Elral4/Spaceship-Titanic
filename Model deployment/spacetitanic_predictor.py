@@ -7,16 +7,7 @@ pipeline = load('fitted_pipeline.joblib')
 
 app = Flask('spacetitanic_predictor')
 
-
-# test using curl
-# curl -X POST http://localhost:5001/predict \
-#      -H "Content-Type: application/json" \
-#      -d '{"features": ["0001_01", "Europa", false, "B/0/P", "TRAPPIST-1e", 39.0, false, 0.0, 0.0, 0.0, 0.0, 0.0, "Maham Ofracculy"]}'
-
-@app.route('/predict', methods=['POST']) #sets up the /predict endpoint
-def predict():
-    data = request.json  # Expect JSON with features
-    features = data['features']
+def to_dataframe(features):
     
     column_names = [
     "PassengerId", "HomePlanet", "CryoSleep", "Cabin", "Destination", 
@@ -43,6 +34,17 @@ def predict():
     "VRDeck" : "float64", 
     "Name" : "object"
     })
+    
+    return features_df
+
+
+
+@app.route('/predict', methods=['POST']) #sets up the /predict endpoint
+def predict():
+    data = request.json  # Expect JSON with features
+    features = data['features']
+    
+    features_df = to_dataframe(features)
 
     prediction = pipeline.predict(features_df)
     prediction_list = prediction.tolist()
@@ -51,3 +53,9 @@ def predict():
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=5001, debug=True)
+
+
+# to test test using curl
+# curl -X POST http://localhost:5001/predict \
+    #  -H "Content-Type: application/json" \ #header
+#      -d '{"features": ["0001_01", "Europa", false, "B/0/P", "TRAPPIST-1e", 39.0, false, 0.0, 0.0, 0.0, 0.0, 0.0, "Maham Ofracculy"]}' #data
