@@ -8,7 +8,7 @@ from sklearn.impute import KNNImputer
 from sklearn.feature_selection import SequentialFeatureSelector
 from sklearn.pipeline import Pipeline
 from sklearn.neighbors import KNeighborsClassifier
-from CustomTransformers import DropUnneededFeatures, CabinTransformer
+from CustomTransformers import DropUnneededFeatures, CabinTransformer, round_to_nearest_unit
 
 from joblib import dump, load
 
@@ -16,9 +16,7 @@ from joblib import dump, load
 sp_train = pd.read_csv('data/train.csv')
 
 
-# Round to the nearest unit
-def round_to_nearest_unit(X):
-    return np.round(X) 
+
 
 
 # The order of the features in the list and on the list are really important

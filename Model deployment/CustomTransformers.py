@@ -1,4 +1,5 @@
 from sklearn.base import BaseEstimator, TransformerMixin
+import numpy as np
 
 # Custom transformer to drop rows with missing values
 class DropUnneededFeatures(BaseEstimator, TransformerMixin):
@@ -38,4 +39,6 @@ class CabinTransformer(BaseEstimator, TransformerMixin):
         
         return X
     
-    
+# Round to the nearest unit
+def round_to_nearest_unit(X):
+    return np.round(X) 
