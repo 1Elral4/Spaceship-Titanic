@@ -42,17 +42,17 @@ def to_dataframe(features):
 @app.route('/predict', methods=['POST']) #sets up the /predict endpoint
 def predict():
     data = request.json  # Expect JSON with features
-    features = data['features']
     
+    features = data['features']
     features_df = to_dataframe(features)
 
     prediction = pipeline.predict(features_df)
-    prediction_list = prediction.tolist()
+    prediction_list = prediction.tolist() 
     
     return jsonify({'prediction': prediction_list})
 
 if __name__ == '__main__':
-    app.run(host='0.0.0.0', port=5001, debug=True)
+    app.run(host='0.0.0.0', port=5001, debug=True) #not 5000 because it is used in my mac
 
 
 # to test test using curl
