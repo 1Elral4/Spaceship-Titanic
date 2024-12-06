@@ -11,13 +11,13 @@ input_data = st.container()
 
 input_data.write()
 
-features = [
+features = (
     "PassengerId", "HomePlanet", "CryoSleep", "Cabin", "Destination", 
     "Age", "VIP", "RoomService", "FoodCourt", "ShoppingMall", 
     "Spa", "VRDeck", "Name"
-    ] # this order should be maintained
+    ) # this order should be maintained
 
-user_input = {}
+user_input = {feature: None for feature in features}
 
 def validate_pattern(input_text, target=None):
     if target == 'PassengerId':
@@ -33,6 +33,9 @@ formats = {'PassengerId': 'XXXX_XX e.g. 0002_10',
            'Cabin': '(A-Z)/(0-9)/(S or P)) e.g. B/0/P',
            'Name': 'Name Surname e.g. Don Rutherford'}
 
+options = {'HomePlanet': ('Earth', 'Europa', 'Mars'),
+           'Destination':('TRAPPIST-1e', '55 Cancri e', 'PSO J318.5-22') }
+
 for feature in features:
     
     if feature in ['PassengerId', 'Cabin', 'Name']:
@@ -44,15 +47,12 @@ for feature in features:
             else:
                 st.success(f"Valid input for {feature}.")
                 
-    elif feature == 'HomePlanet':
-        user_input[feature] = input_data.selectbox(feature, ('Earth', 'Europa', 'Mars'), index=None, key=feature)
+    elif feature in ['HomePlanet', 'Destination']:
+        user_input[feature] = input_data.selectbox(feature, options[feature], index=None, key=feature)
         
     elif feature in ['CryoSleep', 'VIP']:
         user_input[feature] = input_data.selectbox(feature, (True, False), index=None, key=feature)
         
-    elif feature == 'Destination':
-        user_input[feature] = input_data.selectbox(feature, ('TRAPPIST-1e', '55 Cancri e', 'PSO J318.5-22'), index=None,  key=feature)
-    
     elif feature == 'Age':
         user_input[feature] = input_data.slider(feature, 0, 150, 1, key=feature)
         
