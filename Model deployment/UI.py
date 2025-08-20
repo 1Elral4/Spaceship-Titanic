@@ -2,22 +2,20 @@ import streamlit as st
 import requests
 import re
 
-header = st.container()
-
-header.title("SpaceTitanic Predictor")
-header.write("Enter values to make prediction:")
-
-input_data = st.container()
-
-input_data.write()
-
-features = (
+FEATURES = (
     "PassengerId", "HomePlanet", "CryoSleep", "Cabin", "Destination", 
     "Age", "VIP", "RoomService", "FoodCourt", "ShoppingMall", 
     "Spa", "VRDeck", "Name"
     ) # this order should be maintained
 
-user_input = {feature: None for feature in features}
+user_input = {feature: None for feature in FEATURES}
+
+formats = {'PassengerId': 'XXXX_XX e.g. 0002_10',
+           'Cabin': '(A-Z)/(0-9)/(S or P)) e.g. B/0/P',
+           'Name': 'Name Surname e.g. Don Rutherford'}
+
+options = {'HomePlanet': ('Earth', 'Europa', 'Mars'),
+           'Destination':('TRAPPIST-1e', '55 Cancri e', 'PSO J318.5-22') }
 
 def validate_pattern(input_text, target=None):
     if target == 'PassengerId':
@@ -26,17 +24,18 @@ def validate_pattern(input_text, target=None):
         return re.match(r'^[A-Z]/\d/[SP]$', input_text) is not None
     elif target == 'Name':
         return re.match(r'^[A-Z][a-z]+\s[A-Z][a-z]+$', input_text) is not None
-
-        
     
-formats = {'PassengerId': 'XXXX_XX e.g. 0002_10',
-           'Cabin': '(A-Z)/(0-9)/(S or P)) e.g. B/0/P',
-           'Name': 'Name Surname e.g. Don Rutherford'}
+    
+    
+header = st.container()
 
-options = {'HomePlanet': ('Earth', 'Europa', 'Mars'),
-           'Destination':('TRAPPIST-1e', '55 Cancri e', 'PSO J318.5-22') }
+header.title("SpaceTitanic Predictor")
+header.write("Enter values to make prediction:")
 
-for feature in features:
+input_data = st.container()
+
+# create the input widget for each feature
+for feature in FEATURES:
     
     if feature in ['PassengerId', 'Cabin', 'Name']:
         user_input[feature] = input_data.text_input((feature + ' (Use format: ' + formats[feature] + ')'), key=feature)
